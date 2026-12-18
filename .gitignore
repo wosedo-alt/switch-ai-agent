@@ -6,3 +6,4 @@ data/private/
 # Python
 __pycache__/
 .pytest_cache/
+.board-build/

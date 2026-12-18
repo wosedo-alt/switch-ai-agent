@@ -1,0 +1,228 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .sw { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .sw-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .sw-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+  .sw-lead { font-size: var(--cds-font-size-heading); margin: var(--cds-gap-sm) 0 0; line-height: 1.6; }
+  .sw-lead b { font-variant-numeric: tabular-nums; }
+  .sw-warn { color: var(--color-bad); }
+  .sw-banner { border: 1px solid var(--color-warn); border-radius: var(--cds-radius); padding: var(--cds-pad-md); font-size: var(--cds-font-size-body); }
+  .sw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--cds-gap-md); }
+  .sw-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .sw-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; }
+  .sw-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; white-space: nowrap; }
+  .sw-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; font-variant-numeric: tabular-nums; }
+  .sw-bar { position: relative; height: 10px; border-radius: 5px; background: var(--cds-chart-grid); margin-top: var(--cds-gap-sm); overflow: hidden; }
+  .sw-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; }
+  .sw-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+  .sw-list { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--cds-gap-xs); line-height: 1.6; }
+  .sw-wrap { overflow-x: auto; }
+  .sw-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); }
+  .sw-table th { text-align: left; color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .sw-table td { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .sw-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .sw-pill { display: inline-block; padding: 0 var(--cds-pad-sm); border-radius: 999px; border: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); white-space: nowrap; }
+  .sw-pill.bad { border-color: var(--color-bad); color: var(--color-bad); }
+  .sw-pill.warn { border-color: var(--color-warn); color: var(--color-warn); }
+  .sw-pill.ok { border-color: var(--color-ok); color: var(--color-ok); }
+  .sw-empty { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); margin: 0; }
+  .sw-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
+</style>
+
+<div class="sw">
+  <header id="top">
+    <h1 class="sw-title">Switch 朝の確認ボード</h1>
+    <p class="sw-sub">基準日 <span data-draw="asof" data-source="kpi" data-field="基準日" data-row="0" class="dash-skeleton">—</span> ／ 毎朝自動更新（AI統括責任者）</p>
+    <p class="sw-lead" id="lead">承認待ち <b data-draw="n-wait" data-source="summary" data-field="承認待ち" data-row="0" class="dash-skeleton">—</b>件、未完了タスク <b data-draw="n-open" data-source="summary" data-field="未完了" data-row="0" class="dash-skeleton">—</b>件（うち期限超過 <b data-draw="n-over" data-source="summary" data-field="期限超過" data-row="0" class="dash-skeleton">—</b>件）。<span class="sw-cash-low sw-warn" hidden>現預金が安全ラインを下回っています。</span><span class="sw-cash-ok" hidden>現預金は安全ラインの範囲内です。</span></p>
+  </header>
+
+  <div class="sw-banner sw-sample" hidden>⚠ 経営指標は<b>仮データ</b>（動作確認用の架空の値）です。株式会社Switchの実績ではありません。freee 接続の承認後に実績へ切り替わります。</div>
+
+  <section id="kpi" class="sw-grid" aria-label="経営指標">
+    <div class="sw-card" id="card-sales" data-embeddable>
+      <p class="sw-label">直近12ヶ月の売上</p>
+      <p class="sw-big" data-draw="sales" data-source="kpi" data-field="直近12ヶ月売上" data-row="0">—</p>
+      <p class="sw-note">年商目標 1億円の <span data-draw="progress" data-source="kpi" data-field="目標進捗率" data-row="0">—</span>%</p>
+      <div class="sw-bar" data-draw="progress-bar" data-source="kpi" role="img" aria-label="年商目標に対する進捗"></div>
+    </div>
+    <div class="sw-card" id="card-growth" data-embeddable>
+      <p class="sw-label">目標達成に必要な売上の伸び（年率）</p>
+      <p class="sw-big"><span data-draw="growth" data-source="kpi" data-field="必要成長率" data-row="0">—</span>%</p>
+      <p class="sw-note">2029-12-31 まで残り <span data-draw="remain" data-source="kpi" data-field="残り月数" data-row="0">—</span>ヶ月</p>
+    </div>
+    <div class="sw-card" id="card-cash" data-embeddable>
+      <p class="sw-label">現預金</p>
+      <p class="sw-big" data-draw="cash" data-source="kpi" data-field="現預金" data-row="0">—</p>
+      <p class="sw-note">月の固定費の <span data-draw="cash-months" data-source="kpi" data-field="現預金月数" data-row="0">—</span>ヶ月分（安全ライン <span data-draw="safety" data-source="kpi" data-field="安全ライン月数" data-row="0">—</span>ヶ月）</p>
+    </div>
+    <div class="sw-card" id="card-op" data-embeddable>
+      <p class="sw-label">直近12ヶ月の営業利益</p>
+      <p class="sw-big" data-draw="op" data-source="kpi" data-field="直近12ヶ月営業利益" data-row="0">—</p>
+      <p class="sw-note">粗利益 <span data-draw="gp" data-source="kpi" data-field="直近12ヶ月粗利益" data-row="0">—</span></p>
+    </div>
+  </section>
+
+  <section id="concerns" class="sw-card" data-embeddable>
+    <h2 class="sw-h2">売上・資金繰りの懸念</h2>
+    <ul class="sw-list" data-draw="concerns" data-source="concerns"></ul>
+  </section>
+
+  <div class="sw-two">
+    <section id="approvals" class="sw-card" data-embeddable>
+      <h2 class="sw-h2">代表の判断が必要なこと（承認依頼）</h2>
+      <div class="sw-wrap">
+        <table class="sw-table" data-source="approvals" data-row-key="承認ID">
+          <thead><tr><th data-field="承認ID">承認ID</th><th data-field="内容">内容</th><th data-field="起票日">起票日</th><th data-field="状態">状態</th></tr></thead>
+          <tbody data-draw="approvals"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="staff" class="sw-card" data-embeddable>
+      <h2 class="sw-h2">AI社員の進捗</h2>
+      <div class="sw-wrap">
+        <table class="sw-table" data-source="staff_progress" data-row-key="No">
+          <thead><tr><th data-field="No">No</th><th data-field="担当">担当</th><th data-field="状態">状態</th><th data-field="未完了">未完了</th><th data-field="完了">完了</th></tr></thead>
+          <tbody data-draw="staff"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section id="tasks" class="sw-card" data-embeddable>
+    <h2 class="sw-h2">タスク一覧</h2>
+    <div class="sw-wrap">
+      <table class="sw-table" data-source="tasks" data-row-key="タスクID">
+        <thead><tr><th data-field="タスクID">タスクID</th><th data-field="内容">内容</th><th data-field="担当">担当</th><th data-field="期限">期限</th><th data-field="状態">状態</th><th data-field="承認要否">承認</th></tr></thead>
+        <tbody data-draw="tasks"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+  dash.calc('summary', {
+    title: '承認待ち・タスクの件数',
+    description: '承認依頼のうち状態が「承認待ち」の件数、タスクのうち完了・中止以外の件数と期限超過の件数。',
+    inputs: ['approvals', 'tasks'],
+    fn: (approvals, tasks) => {
+      const open = tasks.filter((t) => t['状態'] !== '完了' && t['状態'] !== '中止');
+      return [{
+        承認待ち: approvals.filter((a) => a['状態'] === '承認待ち').length,
+        未完了: open.length,
+        期限超過: open.filter((t) => t['期限超過'] === 'はい').length,
+      }];
+    },
+  });
+
+  dash.calc('staff_progress', {
+    title: 'AI社員ごとのタスク数',
+    description: '職務記述書の状態に、タスク表の担当（先頭2桁の番号）で数えた未完了・完了の件数を加えたもの。',
+    inputs: ['staff', 'tasks'],
+    fn: (staff, tasks) => staff.map((s) => {
+      const mine = tasks.filter((t) => String(t['担当'] || '').slice(0, 2) === s['No']);
+      return {
+        No: s['No'], 担当: s['担当'], 状態: s['状態'],
+        未完了: mine.filter((t) => t['状態'] !== '完了' && t['状態'] !== '中止').length,
+        完了: mine.filter((t) => t['状態'] === '完了').length,
+      };
+    }),
+  });
+
+  window.swYen = (v) => (v === null || v === undefined || v === '') ? '★データなし' : Math.round(Number(v)).toLocaleString('ja-JP') + '円';
+  window.swClearSkeleton = (el, st) => { if (st !== 'loading') el.classList.remove('dash-skeleton'); };
+
+  // 仮データの表示と、現預金の文の切り替え（属性のみ変更）
+  dash.onData(() => {
+    const k = dash.data('kpi');
+    const row = k.status === 'ok' ? k.data[0] : null;
+    document.querySelectorAll('.sw-sample').forEach((el) => { el.hidden = !(row && row['データ区分'] === '仮データ'); });
+    const low = row && row['現預金月数'] !== null && Number(row['現預金月数']) < Number(row['安全ライン月数']);
+    const known = row && row['現預金月数'] !== null;
+    document.querySelectorAll('.sw-cash-low').forEach((el) => { el.hidden = !(known && low); });
+    document.querySelectorAll('.sw-cash-ok').forEach((el) => { el.hidden = !(known && !low); });
+  });
+</script>
+
+<script>
+  const kpiField = (name, field, fmt) => dash.draw(name, (el) => {
+    const k = dash.data('kpi');
+    window.swClearSkeleton(el, k.status);
+    el.textContent = k.status === 'ok' && k.data[0] ? fmt(k.data[0][field]) : '—';
+  });
+  const plain = (v) => (v === null || v === undefined) ? '★' : String(v);
+  kpiField('asof', '基準日', plain);
+  kpiField('sales', '直近12ヶ月売上', window.swYen);
+  kpiField('progress', '目標進捗率', plain);
+  kpiField('growth', '必要成長率', plain);
+  kpiField('remain', '残り月数', plain);
+  kpiField('cash', '現預金', window.swYen);
+  kpiField('cash-months', '現預金月数', plain);
+  kpiField('safety', '安全ライン月数', (v) => (v === null || v === undefined) ? '★' : String(Number(v)));
+  kpiField('op', '直近12ヶ月営業利益', window.swYen);
+  kpiField('gp', '直近12ヶ月粗利益', window.swYen);
+
+  dash.draw('progress-bar', (el) => {
+    const k = dash.data('kpi');
+    el.replaceChildren();
+    if (k.status !== 'ok' || !k.data[0]) return;
+    const p = Math.max(0, Math.min(100, Number(k.data[0]['目標進捗率']) || 0));
+    const fill = document.createElement('div');
+    fill.className = 'sw-bar-fill';
+    fill.style.width = p + '%';
+    fill.style.background = dash.colors[0];
+    el.appendChild(fill);
+  });
+
+  ['n-wait:承認待ち', 'n-open:未完了', 'n-over:期限超過'].forEach((pair) => {
+    const [name, field] = pair.split(':');
+    dash.draw(name, (el) => {
+      const s = dash.data('summary');
+      window.swClearSkeleton(el, s.status);
+      el.textContent = s.status === 'ok' && s.data[0] ? String(s.data[0][field]) : '—';
+    });
+  });
+
+  dash.draw('concerns', (el) => {
+    const c = dash.data('concerns');
+    el.replaceChildren();
+    if (c.status === 'error') { const li = document.createElement('li'); li.textContent = '懸念の読み込みに失敗しました。'; el.appendChild(li); return; }
+    if (c.status !== 'ok') return;
+    c.data.forEach((r) => { const li = document.createElement('li'); li.textContent = r['懸念']; el.appendChild(li); });
+  });
+
+  const pill = (text) => {
+    const s = document.createElement('span');
+    s.className = 'sw-pill' + ({ '承認待ち': ' warn', '差し戻し': ' warn', '却下': ' bad', '承認済': ' ok', '完了': ' ok', '確認中': ' warn', '承認待ち ': ' warn' }[text] || '');
+    s.textContent = text;
+    return s;
+  };
+  const fillTable = (el, ds, cols, opts = {}) => {
+    const d = dash.data(ds);
+    el.replaceChildren();
+    const msg = (t) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols.length; td.className = 'sw-empty'; td.textContent = t; tr.appendChild(td); el.appendChild(tr); };
+    if (d.status === 'error') return msg('読み込みに失敗しました。');
+    if (d.status !== 'ok') return;
+    const rows = opts.sort ? d.data.slice().sort(opts.sort) : d.data;
+    if (!rows.length) return msg(opts.empty || 'なし');
+    rows.forEach((r) => {
+      const tr = document.createElement('tr');
+      cols.forEach((c) => {
+        const td = document.createElement('td');
+        const v = r[c];
+        if (c === '状態') td.appendChild(pill(String(v ?? '')));
+        else if (c === '期限' && r['期限超過'] === 'はい') { td.textContent = v + ' ⚠超過'; td.className = 'sw-warn'; }
+        else td.textContent = (v === null || v === undefined || v === '') ? '—' : String(v);
+        if (c === '未完了' || c === '完了') td.className = 'num';
+        tr.appendChild(td);
+      });
+      el.appendChild(tr);
+    });
+  };
+  const order = { '承認待ち': 0, '差し戻し': 1, '進行中': 2, '確認中': 3, '未着手': 4, '承認済': 5, '完了': 6, '却下': 7, '中止': 8 };
+  const byState = (a, b) => (order[a['状態']] ?? 9) - (order[b['状態']] ?? 9);
+  dash.draw('approvals', (el) => fillTable(el, 'approvals', ['承認ID', '内容', '起票日', '状態'], { sort: byState, empty: '承認依頼はありません。' }));
+  dash.draw('staff', (el) => fillTable(el, 'staff_progress', ['No', '担当', '状態', '未完了', '完了']));
+  dash.draw('tasks', (el) => fillTable(el, 'tasks', ['タスクID', '内容', '担当', '期限', '状態', '承認要否'], { sort: byState, empty: 'タスクはありません。' }));
+</script>

@@ -116,4 +116,5 @@ Claude Code のメインセッションは **00 AI統括責任者** として振
 ## ツール
 
 - 経営レポート（AI経営管理担当）：`python3 tools/keiei/report.py --data data/sample --as-of YYYY-MM-DD`
+- 朝の確認ボード（代表の毎朝の確認）：`docs/02_朝の確認ボード.md`。データ作成は `python3 tools/asa/build_board.py`
 - テスト：`python3 -m pytest -q`
