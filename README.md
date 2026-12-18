@@ -1,2 +1,28 @@
 # switch-ai-agent
 Switch AI Agent / Codex Skills
+
+---
+
+## 株式会社Switch AI事業部
+
+株式会社SwitchのAI社員（00 AI統括責任者 〜 08 AI補助金担当）の業務ルール・手順・ツールです。
+
+| まず読む | 内容 |
+|---|---|
+| [CLAUDE.md](CLAUDE.md) | 会社共通の業務ルール（Claude Code） |
+| [AGENTS.md](AGENTS.md) | Codex 向け共通ルール |
+| [docs/00_構築計画.md](docs/00_構築計画.md) | 構築計画と代表確認事項 |
+| [docs/01_組織と指示系統.md](docs/01_組織と指示系統.md) | 組織図・業務の流れ |
+| [docs/jd/](docs/jd/) | AI社員の職務記述書 |
+| [.claude/agents/](.claude/agents/) | AI専門担当者（サブエージェント）定義 |
+| [templates/](templates/) | 代表指示・タスク・承認待ち・日報・代表報告 |
+| [workspace/](workspace/) | 日々の業務記録 |
+
+```bash
+# 月次経営レポート（仮データ）
+python3 tools/keiei/report.py --data data/sample --as-of 2026-12-18
+# テスト
+python3 -m pytest -q
+```
+
+`data/sample/` は動作確認用の**仮データ**で、実際の会社の数値ではありません。

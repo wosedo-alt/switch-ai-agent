@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "ask": [
+      "mcp__Gmail__send_message",
+      "mcp__Gmail__forward",
+      "mcp__Gmail__reply",
+      "mcp__Gmail__trash_message",
+      "mcp__Gmail__trash_thread",
+      "mcp__Gmail_591313c7__send_message",
+      "mcp__Gmail_591313c7__forward",
+      "mcp__Gmail_591313c7__reply",
+      "mcp__Gmail_591313c7__trash_message",
+      "mcp__Gmail_591313c7__trash_thread",
+      "mcp__freee__freee_api_post",
+      "mcp__freee__freee_api_put",
+      "mcp__freee__freee_api_patch",
+      "mcp__freee__freee_api_delete",
+      "mcp__freee__freee_api_bulk_write",
+      "mcp__Google_Drive__trash_file",
+      "mcp__Google_Drive__share_file",
+      "mcp__Google_Calendar__create_event",
+      "mcp__Google_Calendar__update_event",
+      "mcp__Google_Calendar__delete_event",
+      "mcp__Google_Calendar__respond_to_event"
+    ]
+  }
+}

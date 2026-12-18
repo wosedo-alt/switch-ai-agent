@@ -1,0 +1,8 @@
+# 実際の経営数値・個人情報はコミットしない
+data/private/
+.env
+.env.*
+*.key
+# Python
+__pycache__/
+.pytest_cache/
