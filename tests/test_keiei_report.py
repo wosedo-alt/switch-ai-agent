@@ -131,3 +131,12 @@ def test_cash_decline_with_profit_is_flagged(data):
     assert cvp["現預金増減"] == -900_000  # 2026-09-30 → 2026-11-30
     assert cvp["営業利益合計"] > 0
     assert any("現預金は" in c and "黒字" in c for c in report.concerns(a))
+
+
+def test_fiscal_year_from_january_close():
+    a = report.analyze(report.load_dataset(SAMPLE), AS_OF)
+    f = a["fy"]
+    assert (f["期首"], f["期末"], f["経過月数"]) == ("2026-02", "2027-01", 10)
+    biz = report.load_dataset(SAMPLE).business
+    assert f["累計売上"] == sum(r.values["売上高"] for r in biz if "2026-02" <= r.key[0] <= "2026-11")
+    assert a["safety"] == 6

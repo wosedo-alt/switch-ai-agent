@@ -235,6 +235,21 @@ def analyze(ds: Dataset, as_of: dt.date) -> dict:
     if cash and avg_op3 is not None and avg_op3 < 0:
         runway = cash.values["現預金残高"] / -avg_op3
 
+    # 決算年度（決算月が分かる場合）：期首月から最新月までの累計売上
+    fy = None
+    if "決算月" in ds.targets:
+        end_m = int(ds.targets["決算月"].values["値"])
+        ly, lm = map(int, latest.split("-"))
+        start_m = end_m % 12 + 1
+        start_y = ly if lm >= start_m else ly - 1
+        fy_start = f"{start_y:04d}-{start_m:02d}"
+        fy_end_y = start_y + (1 if end_m < start_m else 0)
+        fy_months = [m for m in month_range(latest, 12) if m >= fy_start]
+        fy_rev = sum(biz[(m, c)].values["売上高"] for m in fy_months for c in BUSINESSES if (m, c) in biz)
+        fy_missing = [(m, c) for m in fy_months for c in BUSINESSES if (m, c) not in biz]
+        fy = dict(期首=fy_start, 期末=f"{fy_end_y:04d}-{end_m:02d}", 経過月数=len(fy_months),
+                  累計売上=fy_rev, 欠け=len(fy_missing))
+
     # 目標
     target = int(ds.targets["年商目標"].values["値"])
     deadline = dt.date.fromisoformat(ds.targets["目標期限"].values["値"])
@@ -262,7 +277,7 @@ def analyze(ds: Dataset, as_of: dt.date) -> dict:
         cash=cash, avg_sga3=avg_sga3, avg_op3=avg_op3, cash_months=cash_months,
         runway=runway, safety=safety, cash_gap=cash_gap,
         cash_trend=cash_trend, cash_vs_profit=cash_vs_profit,
-        target=target, deadline=deadline, remain=remain, req_cagr=req_cagr,
+        fy=fy, target=target, deadline=deadline, remain=remain, req_cagr=req_cagr,
         progress=ttm_rev / target if target else None,
         missing=missing, missing_sga=missing_sga, kinds=kinds, stale=stale,
         has_sample=kinds.get("仮", 0) > 0,
@@ -321,6 +336,10 @@ def render(a: dict, saved_to: str | None = None) -> str:
     t = a["ttm"]
     w("## 1. 本日の最重要事項")
     w(f"- 【事実】直近12ヶ月の売上 {yen(t['売上高'])}。年商目標 {yen(a['target'])} に対して {pct(a['progress'])}。")
+    if a.get("fy"):
+        f = a["fy"]
+        note = f"、データ欠け {f['欠け']}件" if f["欠け"] else ""
+        w(f"- 【事実】今期（{f['期首']}〜{f['期末']}決算）の累計売上 {yen(f['累計売上'])}（{f['経過月数']}ヶ月分{note}）。")
     w(f"- 【計算】目標期限 {a['deadline']} まで残り {a['remain']}ヶ月。必要な売上の伸び：年 {pct(a['req_cagr'])}（複利）。")
     if a["cash"]:
         cm = f"{a['cash_months']:.1f}ヶ月分" if a["cash_months"] is not None else "★計算不可"
@@ -340,8 +359,11 @@ def render(a: dict, saved_to: str | None = None) -> str:
     w("- freee 実データへの接続（読み取りのみ）の準備")
     w("")
     w("## 5. 代表の判断が必要な事項")
-    w("- 「年商1億円」を決算年度で見るか、直近12ヶ月で見るか（本レポートは直近12ヶ月で計算）")
-    w(f"- 現預金の安全ライン（現在は仮に {a['safety']:.0f}ヶ月分）")
+    if not a.get("fy"):
+        w("- 決算月（決算年度の累計売上を出すため）")
+    w("- 「年商1億円」を決算年度で見るか、直近12ヶ月で見るか（本レポートは直近12ヶ月を主に、決算年度の累計も併記）")
+    if a["targets"]["現預金安全ライン月数"].kind == "仮":
+        w(f"- 現預金の安全ライン（現在は仮に {a['safety']:.0f}ヶ月分）")
     if a["missing"]:
         w("- 欠けている月次データの確認（下記「データ品質」参照）")
     w("")

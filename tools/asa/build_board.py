@@ -121,6 +121,9 @@ def build(data_dir: pathlib.Path, as_of: dt.date) -> dict:
         "現預金月数": round(a["cash_months"], 1) if a["cash_months"] is not None else None,
         "安全ライン月数": a["safety"],
         "データ欠け件数": len(a["missing"]),
+        "今期": f"{a['fy']['期首']}〜{a['fy']['期末']}" if a.get("fy") else None,
+        "今期累計売上": a["fy"]["累計売上"] if a.get("fy") else None,
+        "今期経過月数": a["fy"]["経過月数"] if a.get("fy") else None,
     }]
     concerns = [{"No": i + 1, "懸念": c} for i, c in enumerate(report.concerns(a))]
     return {

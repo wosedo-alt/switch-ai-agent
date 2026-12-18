@@ -45,6 +45,7 @@
       <p class="sw-big" data-draw="sales" data-source="kpi" data-field="直近12ヶ月売上" data-row="0">—</p>
       <p class="sw-note">年商目標 1億円の <span data-draw="progress" data-source="kpi" data-field="目標進捗率" data-row="0">—</span>%</p>
       <div class="sw-bar" data-draw="progress-bar" data-source="kpi" role="img" aria-label="年商目標に対する進捗"></div>
+      <p class="sw-note" style="margin-top: var(--cds-gap-sm)">今期（<span data-draw="fy" data-source="kpi" data-field="今期" data-row="0">—</span>）累計 <span data-draw="fy-sales" data-source="kpi" data-field="今期累計売上" data-row="0">—</span>・<span data-draw="fy-months" data-source="kpi" data-field="今期経過月数" data-row="0">—</span>ヶ月分</p>
     </div>
     <div class="sw-card" id="card-growth" data-embeddable>
       <p class="sw-label">目標達成に必要な売上の伸び（年率）</p>
@@ -162,6 +163,9 @@
   kpiField('safety', '安全ライン月数', (v) => (v === null || v === undefined) ? '★' : String(Number(v)));
   kpiField('op', '直近12ヶ月営業利益', window.swYen);
   kpiField('gp', '直近12ヶ月粗利益', window.swYen);
+  kpiField('fy', '今期', plain);
+  kpiField('fy-sales', '今期累計売上', window.swYen);
+  kpiField('fy-months', '今期経過月数', plain);
 
   dash.draw('progress-bar', (el) => {
     const k = dash.data('kpi');
