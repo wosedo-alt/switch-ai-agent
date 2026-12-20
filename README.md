@@ -14,6 +14,7 @@ Switch AI Agent / Codex Skills
 | [docs/00_構築計画.md](docs/00_構築計画.md) | 構築計画と代表確認事項 |
 | [docs/01_組織と指示系統.md](docs/01_組織と指示系統.md) | 組織図・業務の流れ |
 | [docs/02_朝の確認ボード.md](docs/02_朝の確認ボード.md) | 代表の毎朝の確認ボード |
+| [docs/04_毎朝の割り振り.md](docs/04_毎朝の割り振り.md) | 毎朝の割り振りの手順と担当表（`/asa`） |
 | [docs/jd/](docs/jd/) | AI社員の職務記述書 |
 | [.claude/agents/](.claude/agents/) | AI専門担当者（サブエージェント）定義 |
 | [templates/](templates/) | 代表指示・タスク・承認待ち・日報・代表報告 |
