@@ -17,6 +17,7 @@ Switch AI Agent / Codex Skills
 | [docs/04_毎朝の割り振り.md](docs/04_毎朝の割り振り.md) | 毎朝の割り振りの手順と担当表（`/asa`） |
 | [docs/05_プロジェクト管理.md](docs/05_プロジェクト管理.md) | 経緯・未決事項・主要リンク |
 | [docs/07_秘書くん連携.md](docs/07_秘書くん連携.md) | ChatGPT「秘書くん」からの依頼の受け取りと返し方 |
+| [docs/08_6担当の業務フロー.md](docs/08_6担当の業務フロー.md) | 6担当（統括・営業・情報収集・経理・反対意見／監査・秘書）の毎日の流れ |
 | [docs/jd/](docs/jd/) | AI社員の職務記述書 |
 | [.claude/agents/](.claude/agents/) | AI専門担当者（サブエージェント）定義 |
 | [templates/](templates/) | 代表指示・タスク・承認待ち・日報・代表報告 |
